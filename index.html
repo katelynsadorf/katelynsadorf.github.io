@@ -31,7 +31,7 @@
   .me img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--line)}
   .me span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
   h1{font:400 64px/1 var(--serif);color:var(--ink);margin:0 0 16px;letter-spacing:-.01em}
-  .tag{font:500 17px/1.5 var(--sans);color:var(--sage-hi);margin:0 0 14px;max-width:420px}
+  .tag{font:500 15px/1.5 var(--sans);color:var(--sage-hi);margin:0 0 14px;white-space:nowrap;letter-spacing:.01em}
   .role{color:var(--muted);font-size:15px;margin:0;max-width:360px}
   .toc{margin:56px 0 0;padding:0;list-style:none}
   .toc a{display:flex;align-items:center;gap:14px;padding:7px 0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
@@ -93,6 +93,7 @@
     .page{grid-template-columns:1fr;gap:0;padding:0 24px}
     aside{position:static;height:auto;padding:56px 0 8px}
     .toc{display:none}
+    .tag{white-space:normal}
     .icons{margin-top:24px}
     h1{font-size:50px}
     main{padding-top:40px}
