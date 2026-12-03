@@ -4,267 +4,280 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Katelyn Sadorf</title>
-<meta name="description" content="Katelyn Sadorf, undergraduate researcher in Computation and Neural Systems at Caltech. Speech, brain-computer interfaces, and spiking neural networks.">
+<meta name="description" content="Katelyn Sadorf studies how the brain represents speech, using spiking neural networks, human ECoG and MEG, and brain-computer interfaces. Computation and Neural Systems, Caltech.">
 <meta property="og:title" content="Katelyn Sadorf">
-<meta property="og:description" content="Undergraduate researcher in Computation and Neural Systems at Caltech.">
+<meta property="og:description" content="Speech, brain-computer interfaces, and spiking neural networks. Caltech CNS.">
 <meta property="og:image" content="Headshot.jpeg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#faf8f4; --ink:#1d1b1a; --muted:#6b6560; --line:#e6e1d9;
-    --accent:#b4441c; --accent-soft:#f4e6dc; --card:#ffffff;
-    --serif:"Newsreader",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+    --bg:#0e1d16; --bg2:#13271d; --card:#183225; --ink:#eef3ee; --soft:#c9d6cc; --muted:#8fa799;
+    --sage:#a9c6a3; --sage-hi:#d6e7cf; --line:rgba(169,198,163,.16);
+    --serif:"Instrument Serif",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
-  a:hover{color:var(--accent)}
-  .wrap{max-width:960px;margin:0 auto;padding:0 28px}
+  body{margin:0;background:var(--bg);color:var(--soft);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--sage);color:var(--bg)}
+  a{color:var(--ink);text-decoration:none}
+  .glow{pointer-events:none;position:fixed;inset:0;z-index:0;background:radial-gradient(560px at var(--x,30%) var(--y,20%),rgba(169,198,163,.09),transparent 70%)}
+  .page{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 48px;display:grid;grid-template-columns:44% 56%;gap:48px}
 
-  header.nav{position:sticky;top:0;z-index:5;background:rgba(250,248,244,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .mark{font:500 19px var(--serif);text-decoration:none;letter-spacing:.01em}
-  .mark span{color:var(--accent)}
-  nav a{font-size:14px;color:var(--muted);text-decoration:none;margin-left:22px}
-  nav a:hover{color:var(--ink)}
+  /* left, pinned */
+  aside{position:sticky;top:0;height:100vh;padding:88px 0 56px;display:flex;flex-direction:column;justify-content:space-between}
+  .me{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+  .me img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:1px solid var(--line)}
+  .me span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage)}
+  h1{font:400 64px/1 var(--serif);color:var(--ink);margin:0 0 16px;letter-spacing:-.01em}
+  .tag{font:italic 400 26px/1.25 var(--serif);color:var(--sage-hi);margin:0 0 14px;max-width:420px}
+  .role{color:var(--muted);font-size:15px;margin:0;max-width:360px}
+  .toc{margin:56px 0 0;padding:0;list-style:none}
+  .toc a{display:flex;align-items:center;gap:14px;padding:7px 0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .toc a::before{content:"";width:32px;height:1px;background:var(--muted);transition:all .2s}
+  .toc a:hover,.toc a.on{color:var(--ink)}
+  .toc a:hover::before,.toc a.on::before{width:64px;background:var(--ink)}
+  .icons{display:flex;gap:18px;align-items:center}
+  .icons a{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.04em;border-bottom:1px solid transparent}
+  .icons a:hover{color:var(--ink);border-color:var(--sage)}
+  .icons svg{width:22px;height:22px;fill:currentColor;display:block}
 
-  .hero{display:grid;grid-template-columns:1fr 280px;gap:56px;align-items:center;padding:64px 0 40px}
-  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
-  h1{font:400 56px/1.05 var(--serif);margin:0 0 18px;letter-spacing:-.01em}
-  .hero p{margin:0 0 14px;font-size:17px}
-  .hero p.lead{font-size:19px}
-  .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .btn{display:inline-block;padding:8px 16px;border:1px solid var(--ink);border-radius:999px;font-size:14px;font-weight:500;text-decoration:none}
-  .btn:hover{background:var(--ink);color:var(--bg)}
-  .btn.solid{background:var(--ink);color:var(--bg)}
-  .btn.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-  .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:4px;display:block}
-  .portrait figcaption{font-size:13px;color:var(--muted);margin-top:8px;text-align:right}
+  /* right, scrolling */
+  main{padding:88px 0 80px}
+  section{margin-bottom:112px;scroll-margin-top:72px}
+  .label{display:none}
+  .about p{margin:0 0 18px}
+  .about b{color:var(--ink);font-weight:600}
+  .about a{color:var(--ink);border-bottom:1px solid var(--sage)}
+  .about a:hover{color:var(--sage-hi)}
 
-  .raster{display:block;width:100%;height:56px;margin:8px 0 0}
+  .q{display:grid;grid-template-columns:132px 1fr;gap:22px;padding:22px;margin:0 -22px 10px;border-radius:10px;border:1px solid transparent;transition:background .2s,border-color .2s}
+  .q:hover{background:rgba(24,50,37,.6);border-color:var(--line)}
+  .fig{width:132px;height:96px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}
+  .fig svg{width:100%;height:100%;display:block}
+  .meta{font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .q h3{font:400 25px/1.2 var(--serif);color:var(--ink);margin:0 0 8px}
+  .q p{margin:0 0 10px;font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{font-size:11.5px;font-weight:600;padding:3px 11px;border-radius:999px;background:rgba(169,198,163,.12);color:var(--sage-hi)}
+  .now{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bg);background:var(--sage);padding:2px 8px;border-radius:3px;margin-left:8px;vertical-align:2px}
 
-  section{padding:56px 0;border-top:1px solid var(--line)}
-  h2{font:400 34px/1.2 var(--serif);margin:0 0 8px}
-  .sub{color:var(--muted);margin:0 0 32px;max-width:640px}
+  .pub{display:block;padding:18px 22px;margin:0 -22px 6px;border-radius:10px;border:1px solid transparent;transition:background .2s,border-color .2s}
+  a.pub:hover{background:rgba(24,50,37,.6);border-color:var(--line)}
+  .pub .t{font:400 21px/1.3 var(--serif);color:var(--ink);display:block;margin-bottom:4px}
+  a.pub:hover .t{color:var(--sage-hi)}
+  .pub .a{font-size:13.5px;color:var(--muted)}
+  .pub .a b{color:var(--soft)}
+  .pub .v{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-top:6px;display:block}
+  .cvlink{display:inline-block;margin-top:18px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--sage)}
+  .cvlink:hover{color:var(--sage-hi)}
 
-  .now{background:var(--accent-soft);border-left:3px solid var(--accent);padding:20px 24px;margin:8px 0 0;border-radius:0 4px 4px 0}
-  .now b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+  .life{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .ph{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .ph img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:saturate(.9)}
+  .ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(14,29,22,.92));font-size:13.5px;color:var(--ink)}
+  .ph figcaption b{display:block;font:400 21px var(--serif)}
+  .ph figcaption a{color:var(--sage-hi);border-bottom:1px solid var(--sage);font-size:12.5px}
+  .note{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+  .note h4{font:400 21px var(--serif);color:var(--ink);margin:0 0 4px}
+  .note p{margin:0;font-size:15px}
+  .note a{color:var(--sage-hi);border-bottom:1px solid var(--sage)}
 
-  .proj{display:grid;grid-template-columns:180px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
-  .proj:last-child{border-bottom:none}
-  .proj .when{font-size:13px;color:var(--muted);padding-top:4px}
-  .proj .when strong{display:block;color:var(--ink);font-size:14px;font-weight:600;margin-bottom:2px}
-  .proj h3{font:500 22px/1.3 var(--serif);margin:0 0 6px}
-  .proj p{margin:0 0 8px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .tags span{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--muted)}
+  footer{font-size:13px;color:var(--muted);max-width:440px}
 
-  ol.pubs{list-style:none;padding:0;margin:0;counter-reset:p}
-  ol.pubs li{padding:18px 0;border-bottom:1px solid var(--line)}
-  ol.pubs li:last-child{border-bottom:none}
-  .pub-title{font:500 19px/1.35 var(--serif);display:block;margin-bottom:4px}
-  .pub-meta{font-size:14px;color:var(--muted)}
-  .pub-meta .me{color:var(--ink);font-weight:600}
-  .kind{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:28px 0 4px}
-  .kind:first-of-type{margin-top:0}
-
-  .beyond{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .tile{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-  .tile img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-  .tile .body{padding:16px 18px 18px}
-  .tile h3{font:500 19px var(--serif);margin:0 0 6px}
-  .tile p{margin:0 0 8px;font-size:15px}
-  .tile a{font-size:14px;font-weight:500}
-  .tile.text{justify-content:center}
-
-  footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-
-  @media (max-width:760px){
-    .mark{white-space:nowrap;font-size:17px}
-    nav a{margin-left:12px;font-size:13px}
-    nav a.hide-sm{display:none}
-    .hero{grid-template-columns:1fr;gap:28px;padding-top:36px}
-    .portrait{max-width:260px;order:-1}
-    h1{font-size:42px}
-    .proj{grid-template-columns:1fr;gap:6px}
-    .beyond{grid-template-columns:1fr}
+  @media (max-width:900px){
+    .page{grid-template-columns:1fr;gap:0;padding:0 24px}
+    aside{position:static;height:auto;padding:56px 0 8px}
+    .toc{display:none}
+    .icons{margin-top:24px}
+    h1{font-size:50px}
+    main{padding-top:40px}
+    section{margin-bottom:72px}
+    .label{display:block;position:sticky;top:0;z-index:3;margin:0 -24px 18px;padding:14px 24px;background:rgba(14,29,22,.85);backdrop-filter:blur(8px);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+    .q{grid-template-columns:1fr;margin:0 0 10px;padding:0 0 18px;border:none;border-bottom:1px solid var(--line);border-radius:0}
+    .q:hover{background:none}
+    .fig{width:100%;height:120px}
+    .pub{margin:0;padding:14px 0}
   }
 </style>
 </head>
 <body>
+<div class="glow" id="glow"></div>
+<div class="page">
 
-<header class="nav">
-  <div class="wrap">
-    <a class="mark" href="#top">Katelyn Sadorf<span>.</span></a>
-    <nav>
-      <a href="#research">Research</a>
-      <a href="#publications">Publications</a>
-      <a class="hide-sm" href="#beyond">Beyond the lab</a>
-      <a href="Sadorf_CV.pdf">CV</a>
-    </nav>
+<aside>
+  <div>
+    <div class="me"><img src="Headshot.jpeg" alt="Katelyn Sadorf"><span>Caltech · CNS '28</span></div>
+    <h1>Katelyn Sadorf</h1>
+    <p class="tag">I study how the brain listens to speech, and how we might talk back to it.</p>
+    <p class="role">Undergraduate researcher in Computation and Neural Systems. Spiking networks, human neural recordings, and brain&ndash;computer interfaces.</p>
+    <ul class="toc" id="toc">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#papers">Papers</a></li>
+      <li><a href="#life">Off the clock</a></li>
+    </ul>
   </div>
-</header>
+  <div class="icons">
+    <a href="https://github.com/katelynsadorf" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg></a>
+    <a href="https://www.linkedin.com/in/katelyn-sadorf" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    <a href="mailto:ksadorf@caltech.edu">ksadorf@caltech.edu</a>
+    <a href="Sadorf_CV.pdf">CV</a>
+  </div>
+</aside>
 
-<main id="top" class="wrap">
-  <div class="hero">
-    <div>
-      <p class="eyebrow">Computation and Neural Systems · Caltech</p>
-      <h1>Katelyn Sadorf</h1>
-      <p class="lead">I study how the brain represents speech and other sensory input, and how computational models can help us read those representations out of human neural recordings.</p>
-      <p>I'm a junior at Caltech. My work uses speech-trained spiking neural networks to interpret human ECoG and MEG, and I've run intracortical microstimulation experiments with brain&ndash;computer interface participants. Longer term, I want to bring these tools to the neural basis of moral reasoning.</p>
-      <div class="links">
-        <a class="btn solid" href="mailto:ksadorf@caltech.edu">Email</a>
-        <a class="btn" href="Sadorf_CV.pdf">CV (PDF)</a>
-        <a class="btn" href="https://www.linkedin.com/in/katelyn-sadorf">LinkedIn</a>
-        <a class="btn" href="https://github.com/katelynsadorf">GitHub</a>
+<main>
+  <section id="about" class="about">
+    <div class="label">About</div>
+    <p>I got hooked on the brain halfway through high school psychology, after nine years as a dancer, and I've been chasing the same question ever since: <b>how does a pile of neurons turn sound into meaning?</b></p>
+    <p>Right now I work in <b>Costas Anastassiou's lab</b> at Caltech, where I build spiking neural networks that hear speech and use them to make sense of human brain recordings. Last summer I was at the University of Chicago with <b>Charles Greenspon</b>, running microstimulation experiments with people who have brain&ndash;computer interfaces. Before that I spent a year in <b>Markus Meister's lab</b> watching mice solve mazes without a cortex.</p>
+    <p>Longer term, I want to point these tools at something harder to measure: <b>how the brain reasons about right and wrong.</b></p>
+  </section>
+
+  <section id="research">
+    <div class="label">Research</div>
+
+    <div class="q">
+      <div class="fig"><svg viewBox="0 0 132 96" id="fig-raster"></svg></div>
+      <div>
+        <div class="meta">Anastassiou Lab · 2026&ndash;now</div>
+        <h3>Can one spiking model translate between ECoG and MEG?<span class="now">Leading</span></h3>
+        <p>ECoG sees millimeters of cortex up close; MEG sees the whole head from outside. They are hard to compare directly. I'm training a speech-listening spiking network and using it as a common reference, asking which of its layers line up with which parts of auditory cortex, and when.</p>
+        <div class="chips"><span>ECoG</span><span>MEG</span><span>Encoding models</span><span>Manuscript in prep</span></div>
       </div>
     </div>
-    <figure class="portrait" style="margin:0">
-      <img src="Headshot.jpeg" alt="Portrait of Katelyn Sadorf">
-      <figcaption>Pasadena, CA</figcaption>
-    </figure>
-  </div>
-  <svg class="raster" id="raster" aria-hidden="true"></svg>
+
+    <div class="q">
+      <div class="fig"><svg viewBox="0 0 132 96">
+        <g fill="none" stroke="#a9c6a3" stroke-width="1.4">
+          <path d="M8 48 C18 20, 26 76, 36 48 S54 22, 64 48 S82 74, 92 48 S110 26, 124 48" opacity=".55"/>
+        </g>
+        <g fill="#d6e7cf"><circle cx="22" cy="78" r="2.4"/><circle cx="41" cy="78" r="2.4"/><circle cx="58" cy="78" r="2.4"/><circle cx="66" cy="78" r="2.4"/><circle cx="96" cy="78" r="2.4"/><circle cx="114" cy="78" r="2.4"/></g>
+        <text x="66" y="22" fill="#eef3ee" font-family="Instrument Serif,serif" font-size="15" text-anchor="middle" font-style="italic">"hello"</text>
+      </svg></div>
+      <div>
+        <div class="meta">Anastassiou Lab · 2026&ndash;now</div>
+        <h3>Can a network that thinks in spikes understand speech?</h3>
+        <p>Brains compute with spikes; most speech recognizers don't. We built neuromorphic recurrent models that do, compared them with hybrids on top of Whisper, and then studied their spiking activity the way you would study a real neural population.</p>
+        <div class="chips"><span>Spiking networks</span><span>Speech recognition</span><span>arXiv preprint</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="fig"><svg viewBox="0 0 132 96">
+        <g stroke="#a9c6a3" stroke-width="1.6"><line x1="14" y1="30" x2="14" y2="16"/><line x1="24" y1="30" x2="24" y2="16"/><line x1="34" y1="30" x2="34" y2="16"/><line x1="44" y1="30" x2="44" y2="16"/><line x1="76" y1="30" x2="76" y2="16"/><line x1="80" y1="30" x2="80" y2="16"/><line x1="84" y1="30" x2="84" y2="16"/><line x1="112" y1="30" x2="112" y2="16"/></g>
+        <path d="M12 82 C46 82, 54 80, 66 62 S88 42, 120 42" fill="none" stroke="#d6e7cf" stroke-width="1.8"/>
+        <g fill="#eef3ee"><circle cx="20" cy="81" r="2"/><circle cx="40" cy="79" r="2"/><circle cx="60" cy="68" r="2"/><circle cx="74" cy="55" r="2"/><circle cx="92" cy="46" r="2"/><circle cx="112" cy="43" r="2"/></g>
+      </svg></div>
+      <div>
+        <div class="meta">Sensorimotor Bionics Lab, UChicago · Summer 2026</div>
+        <h3>Does it matter <i>when</i> a pulse of current arrives?</h3>
+        <p>People with implanted electrodes in somatosensory cortex can feel touch from tiny pulses of current. I designed and ran a psychophysics study with two BCI participants to test whether they perceive the precise timing of those pulses, or only their overall rate.</p>
+        <div class="chips"><span>Human BCI</span><span>Microstimulation</span><span>Psychophysics</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="fig"><svg viewBox="0 0 132 96">
+        <g fill="none" stroke-width="1.3">
+          <path d="M10 70 C30 40, 50 76, 70 52 S104 34, 122 58" stroke="#a9c6a3" opacity=".5"/>
+          <path d="M10 64 C30 36, 52 70, 70 46 S104 30, 122 52" stroke="#a9c6a3" opacity=".7"/>
+          <path d="M10 58 C30 32, 54 64, 70 40 S104 26, 122 46" stroke="#d6e7cf"/>
+        </g>
+        <g fill="#8fa799" font-family="Manrope,sans-serif" font-size="8" letter-spacing=".08em"><text x="10" y="88">DAY 1</text><text x="96" y="88">DAY 365</text></g>
+      </svg></div>
+      <div>
+        <div class="meta">Sensorimotor Bionics Lab, UChicago · Summer 2026</div>
+        <h3>What keeps a brain&ndash;computer interface stable for a year?</h3>
+        <p>Individual neurons drift in and out of view on an implant, yet decoders can keep working. Using about 220 sessions of motor cortex recordings from one participant, I asked whether that stability lives in single neurons or in the population's shared dynamics.</p>
+        <div class="chips"><span>Utah arrays</span><span>Neural manifolds</span><span>Decoder stability</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="fig"><svg viewBox="0 0 132 96">
+        <g stroke="#a9c6a3" stroke-width="1" opacity=".55">
+          <path d="M16 12V84M36 12V84M56 12V84M76 12V84M96 12V84M116 12V84M16 12H116M16 30H116M16 48H116M16 66H116M16 84H116"/>
+        </g>
+        <path d="M16 84 H36 V66 H56 V48 H76 V30 H96 V12 H116" fill="none" stroke="#d6e7cf" stroke-width="2.2"/>
+        <circle cx="116" cy="12" r="3.4" fill="#eef3ee"/>
+      </svg></div>
+      <div>
+        <div class="meta">Meister Lab, Caltech · 2025</div>
+        <h3>Can a mouse learn a maze without its cortex?</h3>
+        <p>Surprisingly well, it turns out. I ran maze experiments across 46 mice, checked their brains histologically, and tracked their paths with DeepLabCut. The work is now a bioRxiv preprint and was an SfN 2025 poster.</p>
+        <div class="chips"><span>Behavior</span><span>DeepLabCut</span><span>bioRxiv</span></div>
+      </div>
+    </div>
+
+    <div class="q">
+      <div class="fig"><svg viewBox="0 0 132 96">
+        <defs><radialGradient id="rg"><stop offset="0" stop-color="#d6e7cf"/><stop offset=".35" stop-color="#a9c6a3"/><stop offset="1" stop-color="#13271d"/></radialGradient></defs>
+        <ellipse cx="66" cy="48" rx="60" ry="40" fill="url(#rg)" opacity=".55"/>
+        <circle cx="66" cy="48" r="3" fill="#0e1d16"/>
+      </svg></div>
+      <div>
+        <div class="meta">Shimojo Lab, Caltech · 2025&ndash;2026</div>
+        <h3>What color is the edge of your vision?</h3>
+        <p>Co-designed a Psychtoolbox experiment probing color perception far in the periphery, and how a cue at the center of gaze changes it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="papers">
+    <div class="label">Papers</div>
+    <a class="pub" href="https://doi.org/10.48550/arXiv.2610.29720">
+      <span class="t">Bio-inspired auditory processing: Coupling parallel resonate-and-fire dynamics with ternary recurrent networks for speech recognition</span>
+      <span class="a">Poulos, P., <b>Sadorf, K.</b>, Stafylakis, T., &amp; Anastassiou, C. A.</span>
+      <span class="v">arXiv · 2026</span>
+    </a>
+    <a class="pub" href="https://doi.org/10.64898/2026.08.30.747945">
+      <span class="t">Rapid spatial cognition in mice, with and without neocortex and hippocampus</span>
+      <span class="a">Zheng, J., Guimaraes, R., Turan, Z., Das, A., Hu, J. Y., <b>Sadorf, K.</b>, Perona, P., &amp; Meister, M.</span>
+      <span class="v">bioRxiv · 2026 · under review at Neuron</span>
+    </a>
+    <div class="pub">
+      <span class="t">Cognition without cortex: Rapid learning, generalization, and long-term memory in acortical mice</span>
+      <span class="a">Zheng, J., Turan, Z., <b>Sadorf, K.</b>, &amp; Meister, M.</span>
+      <span class="v">Poster · SfN 2025 · San Diego</span>
+    </div>
+    <a class="cvlink" href="Sadorf_CV.pdf">Full CV (PDF) &rarr;</a>
+  </section>
+
+  <section id="life">
+    <div class="label">Off the clock</div>
+    <div class="life">
+      <figure class="ph" style="margin:0">
+        <img src="IMG_2138.jpg" loading="lazy" alt="Katelyn racing cross country for Caltech" style="object-position:50% 20%">
+        <figcaption><b>Running</b>Cross country and track (800m) for Caltech, NCAA D-III.<br><a href="https://gocaltech.com/sports/cross-country/roster/katelyn-sadorf/6573">XC</a> &nbsp;·&nbsp; <a href="https://gocaltech.com/sports/track-and-field/roster/katelyn-sadorf/6088">Track</a></figcaption>
+      </figure>
+      <figure class="ph" style="margin:0">
+        <img src="IMG_8442.PNG" loading="lazy" alt="Katelyn at her SfN 2025 poster" style="object-position:22% 50%">
+        <figcaption><b>SfN 2025</b>Presenting <i>Cognition without cortex</i> in San Diego.</figcaption>
+      </figure>
+      <div class="note">
+        <h4>Page House</h4>
+        <p>Secretary on the <a href="https://page.caltech.edu/">Page House Executive Committee</a>. Also a member of the Society of Women Engineers and the Caltech AI Alignment Club.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>Built by hand and hosted on GitHub Pages. Set in Instrument Serif and Manrope.</footer>
 </main>
-
-<section id="research">
-  <div class="wrap">
-    <h2>Research</h2>
-    <p class="sub">Decoding speech and sensation from human neural data, from both sides of a brain&ndash;computer interface.</p>
-
-    <div class="now">
-      <b>Current project</b>
-      I'm leading a project that uses a spiking speech model as a shared reference frame for human ECoG and MEG recorded during natural listening, so datasets that can't be compared directly can be read through the same model. Manuscript in preparation.
-    </div>
-
-    <div class="proj">
-      <div class="when"><strong>Anastassiou Lab</strong>Caltech &amp; Archimedes AI<br>2026&ndash;present</div>
-      <div>
-        <h3>Spiking speech models as a framework for human neural recordings</h3>
-        <p>I built the analysis pipeline end to end: model-to-brain encoding models with cross-validated ridge regression and null controls, ECoG and MEG signal processing, and statistics. Early results relate model layers to the spatial and temporal organization of auditory cortex.</p>
-        <h3 style="margin-top:18px">Neuromorphic speech recognition</h3>
-        <p>Comparing spiking and other neuromorphic recurrent architectures for speech recognition, including hybrids built on a pretrained Whisper encoder, and analyzing the models' spiking activity the way one would analyze neural population data.</p>
-        <div class="tags"><span>ECoG</span><span>MEG</span><span>Spiking networks</span><span>Encoding models</span><span>Interpretability</span></div>
-      </div>
-    </div>
-
-    <div class="proj">
-      <div class="when"><strong>Sensorimotor Bionics Lab</strong>University of Chicago<br>Summer 2026 · SURF</div>
-      <div>
-        <h3>Temporal sensitivity to intracortical microstimulation</h3>
-        <p>Designed and ran a psychophysics study with two BCI participants testing whether perception of ICMS in somatosensory cortex tracks pulse timing or only rate and adaptation. Built the stimulus generation in Python and the psychometric analysis in MATLAB.</p>
-        <p>Also analyzed a year of Utah-array recordings (about 220 sessions) to ask whether long-term motor cortex stability is carried by single neurons or by population latent dynamics.</p>
-        <div class="tags"><span>Human BCI</span><span>ICMS</span><span>Psychophysics</span><span>Neural manifolds</span></div>
-      </div>
-    </div>
-
-    <div class="proj">
-      <div class="when"><strong>Meister Lab</strong>Caltech<br>2025 · Bristol-Myers SURF</div>
-      <div>
-        <h3>Spatial learning with and without neocortex</h3>
-        <p>Ran longitudinal maze experiments across 46 mice, performed histological validation, and analyzed DeepLabCut trajectories. Contributed to a bioRxiv preprint and an SfN 2025 poster.</p>
-        <div class="tags"><span>Rodent behavior</span><span>DeepLabCut</span><span>Python</span></div>
-      </div>
-    </div>
-
-    <div class="proj">
-      <div class="when"><strong>Shimojo Lab</strong>Caltech<br>2025&ndash;2026</div>
-      <div>
-        <h3>Color perception in the far periphery</h3>
-        <p>Co-designed a Psychtoolbox paradigm testing color perception in the extreme visual periphery under foveal cue manipulation.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="publications">
-  <div class="wrap">
-    <h2>Publications</h2>
-    <p class="sub">Preprints and posters.</p>
-    <p class="kind">Preprints</p>
-    <ol class="pubs">
-      <li>
-        <a class="pub-title" href="https://doi.org/10.48550/arXiv.2610.29720">Bio-inspired auditory processing: Coupling parallel resonate-and-fire dynamics with ternary recurrent networks for speech recognition</a>
-        <div class="pub-meta">Poulos, P., <span class="me">Sadorf, K.</span>, Stafylakis, T., &amp; Anastassiou, C. A. · arXiv, 2026</div>
-      </li>
-      <li>
-        <a class="pub-title" href="https://doi.org/10.64898/2026.08.30.747945">Rapid spatial cognition in mice, with and without neocortex and hippocampus</a>
-        <div class="pub-meta">Zheng, J., Guimaraes, R., Turan, Z., Das, A., Hu, J. Y., <span class="me">Sadorf, K.</span>, Perona, P., &amp; Meister, M. · bioRxiv, 2026 · under review at <i>Neuron</i></div>
-      </li>
-    </ol>
-    <p class="kind">Posters</p>
-    <ol class="pubs">
-      <li>
-        <span class="pub-title">Cognition without cortex: Rapid learning, generalization, and long-term memory in acortical mice</span>
-        <div class="pub-meta">Zheng, J., Turan, Z., <span class="me">Sadorf, K.</span>, &amp; Meister, M. · Society for Neuroscience, San Diego, 2025</div>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section id="beyond">
-  <div class="wrap">
-    <h2>Beyond the lab</h2>
-    <p class="sub">I danced for nine years before I found neuroscience. These days I run.</p>
-    <div class="beyond">
-      <div class="tile">
-        <img src="IMG_2138.jpg" loading="lazy" alt="Katelyn racing cross country for Caltech" style="object-position:50% 25%">
-        <div class="body">
-          <h3>Cross country &amp; track</h3>
-          <p>NCAA Division III distance runner for Caltech.</p>
-          <a href="https://gocaltech.com/sports/cross-country/roster/katelyn-sadorf/6573">XC roster</a> · <a href="https://gocaltech.com/sports/track-and-field/roster/katelyn-sadorf/6088">Track roster</a>
-        </div>
-      </div>
-      <div class="tile">
-        <img src="IMG_8442.PNG" loading="lazy" alt="Katelyn at her SfN 2025 poster" style="object-position:30% 40%">
-        <div class="body">
-          <h3>SfN 2025</h3>
-          <p>Presenting <i>Cognition without cortex</i> with the Meister Lab in San Diego.</p>
-        </div>
-      </div>
-      <div class="tile text">
-        <div class="body">
-          <h3>Page House</h3>
-          <p>Secretary on the Page House Executive Committee, one of Caltech's undergraduate houses.</p>
-          <a href="https://page.caltech.edu/">Page House ExComm</a>
-          <h3 style="margin-top:22px">Elsewhere</h3>
-          <p>Society of Women Engineers; Caltech AI Alignment Club.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Katelyn Sadorf</span>
-    <span><a href="mailto:ksadorf@caltech.edu">ksadorf@caltech.edu</a></span>
-  </div>
-</footer>
+</div>
 
 <script>
-// A quiet spike raster under the header: a few "neurons" firing in short bursts.
-(function(){
-  var svg=document.getElementById('raster'); if(!svg) return;
-  var w=svg.clientWidth||900, rows=7, h=56, seed=13;
-  function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
-  svg.setAttribute('viewBox','0 0 '+w+' '+h);
-  var out='';
-  for(var r=0;r<rows;r++){
-    var y=4+r*(h-8)/(rows-1), x=0;
-    while(x<w){
-      x+= (rnd()<0.18? 2+rnd()*6 : 14+rnd()*60);
-      var hot = Math.sin(x/w*Math.PI*3 + r*0.7) > 0.55;
-      var c = hot ? 'var(--accent)' : '#cfc7bc';
-      out+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(y-3)+'" y2="'+(y+3)+'" stroke="'+c+'" stroke-width="1.4"/>';
-    }
-  }
-  svg.innerHTML=out;
-})();
+// soft glow that follows the cursor
+var g=document.getElementById('glow');
+addEventListener('pointermove',function(e){g.style.setProperty('--x',e.clientX+'px');g.style.setProperty('--y',e.clientY+'px');});
+// highlight the current section in the left nav
+var links=[].slice.call(document.querySelectorAll('#toc a'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id);});}});},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(function(s){io.observe(s);});
+// tiny spike raster for the first project figure
+(function(){var s=document.getElementById('fig-raster'),o='',seed=7;function r(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646;}
+for(var i=0;i<9;i++){var y=10+i*9.5,x=4;while(x<128){x+=r()<.2?2+r()*4:6+r()*22;var hot=Math.sin(x/20+i*.8)>.5;o+='<line x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(y-3)+'" y2="'+(y+3)+'" stroke="'+(hot?'#d6e7cf':'#4f6b5c')+'" stroke-width="1.3"/>';}}s.innerHTML=o;})();
 </script>
 </body>
 </html>
